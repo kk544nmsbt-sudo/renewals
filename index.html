@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="description" content="Renewals and monthly payments in date order, with official company phone numbers, websites and emails.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Renewals">
+  <meta name="theme-color" content="#143528">
+  <title>Renewals 2026/27</title>
+  <style>
+    :root {
+      --ink: #1a241c;
+      --muted: #5c665e;
+      --bg: #f6efe4;
+      --card: #fffaf3;
+      --line: #e4d6c3;
+      --green: #143528;
+      --green-mid: #1f4d38;
+      --green-deep: #0c2419;
+      --gold: #c9a227;
+      --gold-soft: #f6e7b8;
+      --cream: #fff6d8;
+      --warn: #9b1d1d;
+      --warn-bg: #f6e4e0;
+      --ok: #0f6b57;
+      --ok-bg: #e5f4ef;
+      --shadow: 0 1px 3px rgba(20, 53, 40, 0.08);
+      --radius: 16px;
+      --serif: Georgia, "Palatino Linotype", Palatino, "Times New Roman", serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(900px 320px at 50% -80px, rgba(201, 162, 39, 0.18) 0%, transparent 70%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      font-size: 1.05rem;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .page { max-width: 44rem; margin: 0 auto; padding: 1.15rem 0.95rem 2.4rem; }
+    h1, h2, h3 { font-family: var(--serif); line-height: 1.15; }
+    p, li, a { overflow-wrap: anywhere; }
+    p { margin: 0 0 0.7rem; }
+    p:last-child { margin-bottom: 0; }
+
+    header.hero {
+      background: linear-gradient(165deg, var(--green-deep) 0%, var(--green) 55%, var(--green-mid) 100%);
+      color: #fffaf3;
+      padding: 1.4rem 1.15rem 1.25rem;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      margin-bottom: 1.1rem;
+      border-bottom: 6px solid var(--gold);
+    }
+    header.hero h1 {
+      font-size: clamp(1.8rem, 8vw, 2.5rem);
+      font-weight: 700;
+      margin: 0 0 0.45rem;
+    }
+    header.hero .lede { margin: 0; color: var(--gold-soft); font-size: 1.02rem; }
+    nav.jump {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 0.9rem 0 0;
+    }
+    nav.jump a {
+      background: rgba(255, 250, 243, 0.14);
+      border: 1px solid rgba(255, 250, 243, 0.28);
+      border-radius: 999px;
+      padding: 0.18rem 0.75rem;
+      color: #fffaf3;
+      font-size: 0.92rem;
+      font-weight: 650;
+      text-decoration: none;
+    }
+    nav.jump a:hover, nav.jump a:focus-visible { text-decoration: underline; }
+
+    .next {
+      background: var(--cream);
+      border: 1px solid var(--gold);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.05rem 1.05rem 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+    .next .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #7a5a10;
+      margin: 0 0 0.35rem;
+    }
+    .next h2 { margin: 0 0 0.35rem; font-size: 1.45rem; color: var(--green-deep); }
+    .next .when { font-weight: 700; color: var(--warn); margin: 0 0 0.45rem; }
+
+    section.panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.05rem 1.05rem 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+    .panel-head { display: flex; align-items: baseline; gap: 0.6rem; margin: 0 0 0.85rem; }
+    .panel-head h2 { margin: 0; font-size: 1.4rem; color: var(--green-deep); }
+    .count {
+      margin-left: auto;
+      background: var(--green);
+      color: #fff;
+      font-weight: 700;
+      border-radius: 999px;
+      padding: 0.05rem 0.65rem;
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+    .note { color: var(--muted); font-size: 0.98rem; margin: 0 0 0.85rem; }
+
+    article.item {
+      border-top: 1px solid var(--line);
+      padding: 1rem 0 0.15rem;
+    }
+    article.item:first-of-type { border-top: 0; padding-top: 0.1rem; }
+    .item-top { margin: 0 0 0.35rem; }
+    .date {
+      display: block;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--green-deep);
+      margin: 0 0 0.15rem;
+    }
+    article.item h3 { font-size: 1.18rem; margin: 0 0 0.15rem; }
+    .provider { color: var(--muted); margin: 0 0 0.5rem; }
+
+    .facts { list-style: none; margin: 0 0 0.7rem; padding: 0; }
+    .facts li {
+      display: grid;
+      grid-template-columns: 7.2rem minmax(0, 1fr);
+      gap: 0.35rem 0.6rem;
+      padding: 0.38rem 0;
+      border-top: 1px solid var(--line);
+      font-size: 0.95rem;
+    }
+    .facts li:first-child { border-top: 0; }
+    .facts .lbl { color: var(--muted); }
+    .facts .val { font-weight: 650; }
+    .badge {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 0.12rem 0.58rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--ok-bg);
+      color: var(--ok);
+      white-space: nowrap;
+    }
+    .badge.off { background: var(--warn-bg); color: var(--warn); }
+    .badge.unknown { background: #efe4d4; color: #5c4a2e; }
+    .warn-note { color: var(--warn); font-weight: 650; }
+
+    .contacts { list-style: none; margin: 0; padding: 0; }
+    .contacts li {
+      display: grid;
+      grid-template-columns: 5.2rem minmax(0, 1fr);
+      gap: 0.2rem 0.6rem;
+      padding: 0.32rem 0;
+      font-size: 0.95rem;
+    }
+    .contacts .lbl { color: var(--muted); }
+    .contacts a { color: var(--green-mid); font-weight: 700; text-decoration: none; }
+    .contacts a:hover, .contacts a:focus-visible { text-decoration: underline; }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.95rem; padding: 0.5rem 0.5rem 0; }
+    footer p { margin: 0.35rem 0; }
+    .small-print { font-size: 0.82rem; }
+    .share-bar { margin: 0.8rem auto 0; }
+    .share-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 0.6rem; }
+    .share-btn, .open-browser {
+      font: inherit; font-weight: 700; font-size: 0.95rem;
+      border-radius: 999px; padding: 0.5rem 1.1rem;
+      border: 2px solid var(--green); text-decoration: none; cursor: pointer;
+    }
+    .share-btn { background: var(--green); color: #fffaf3; }
+    .open-browser { background: transparent; color: var(--green-deep); }
+    .share-url { margin: 0.5rem 0 0; font-size: 0.78rem; word-break: break-all; }
+    .share-status { min-height: 1.2em; margin: 0.2rem 0 0; font-weight: 700; color: var(--ok); }
+    #cancelled, #monthly, #renewals { scroll-margin-top: 0.8rem; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <h1>Renewals 2026/27</h1>
+      <p class="lede">Everything due, in date order, with official company contacts. Last updated 30 November 2026.</p>
+      <nav class="jump" aria-label="On this page">
+        <a href="#next">Next up</a>
+        <a href="#renewals">Renewals</a>
+        <a href="#monthly">Monthly</a>
+        <a href="#cancelled">Cancelled</a>
+      </nav>
+    </header>
+
+    <section class="next" id="next">
+      <p class="eyebrow">Next up</p>
+      <h2>Home contents insurance</h2>
+      <p class="when">Tomorrow, 1 December 2026 · LV=</p>
+      <p>Auto-renews for another year of contents-only cover. Paying the year in one go is £103.08, down from £112.92 last year. Staying on monthly Direct Debit comes to £112.36 in total: £9.40 in December, then 11 × £9.36.</p>
+      <ul class="contacts">
+        <li><span class="lbl">Phone</span><span><a href="tel:+443306785111">0330 678 5111</a></span></li>
+        <li><span class="lbl">Website</span><span><a href="https://www.lv.com/insurance-contact-us/home-insurance">lv.com home insurance contact</a></span></li>
+        <li><span class="lbl">Email</span><span>No public email (<a href="https://www.lv.com/insurance-contact-us/home-insurance">use the contact page</a>)</span></li>
+      </ul>
+    </section>
+
+    <section class="panel" id="renewals">
+      <div class="panel-head">
+        <h2>Renewals</h2>
+        <span class="count">13</span>
+      </div>
+      <p class="note">Annual cover, tax, MOTs and finance, soonest first. Monthly subscriptions are in the next section.</p>
+
+      <article class="item">
+        <div class="item-top">
+          <span class="date">1 December 2026</span>
+          <h3>Home contents insurance</h3>
+          <p class="provider">LV=</p>
+        </div>
+        <ul class="facts">
+          <li><span class="lbl">Current</span><span class="val">£112.92 a year (was the cash price)</span></li>
+          <li><span class="lbl">New price</span><span class="val">£103.08 a year if paid in one go, or £112.36 if paid monthly</span></li>
+          <li><span class="lbl">Auto-renews</span><span class="val"><span class="badge">Yes</span></span></li>
+          <li><span class="lbl">Note</span><span class="val">Contents only, 1 Dec 2026 to 30 Nov 2027. Monthly is £9.40 in December, then 11 × £9.36, because of interest.</span></li>
+        </ul>
+        <ul class="contacts">
+          <li><span class="lbl">Phone</span><span><a href="tel:+443306785111">0330 678 5111</a></span></li>
+          <li><span class="lbl">Website</span><span><a href="https://www.lv.com/insurance-contact-us/home-insurance">lv.com home insurance contact</a></span></li>
+          <li><span class="lbl">Email</span><span>No public email (<a href="https://www.lv.com/insurance-contact-us/home-insurance">use the contact page</a>)</span></li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-top">
+          <span class="date">18 January 2027</span>
+          <h3>Breakdown cover</h3>
+          <p class="provider">The AA · Family Gold</p>
+        </div>
+        <ul class="facts">
+          <li><span class="lbl">Current</span><span class="val">£29.50 a month (was £22.91)</span></li>
+          <li><span class="lbl">Auto-renews</span><span class="val"><span class="badge">Yes</span></span></li>
+          <li><span class="lbl">Note</span><span class="val">New monthly price confirmed in November 2026. A £1-a-month discount was offered if a home or car insurance date was supplied by 18 Nov 2026 — not known whether that was taken.</span></li>
+        </ul>
+        <ul class="contacts">
+          <li><span class="lbl">Phone</span><span><a href="tel:+443433164444">0343 316 4444</a> (customer service) · <a href="tel:+443330046046">03330 046 046</a> (breakdown, 24/7)</span></li>
+          <li><span class="lbl">Website</span><span><a href="https://www.theaa.com/help-support/contact-us-breakdown">theaa.com breakdown contact</a></span></li>
+          <li><span class="lbl">Email</span><span>No public email (<a href="https://www.theaa.com/help-support/contact-us-breakdown">use chat or the contact page</a>)</span></li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-top">
+          <span class="date">18 January 2027</span>
+          <h3>Car insurance</h3>
+          <p class="provider">Be Wiser / AXA</p>
+        </div>
+        <ul class="facts">
+          <li><span class="lbl">Current</span><span class="val">£25.56 a month · £306.73 this year including fees and interest</span></li>
+          <li><span class="lbl">Auto-renews</span><span class="val"><span class="badge">Yes</span></span></li>
+          <li><span class="lbl">Note</span><span class="val">Current policy runs to 17 January 2027. Auto-renews unless cancelled. Insurer is AXA.</span></li>
+        </ul>
+        <ul class="contacts">
+          <li><span class="lbl">Phone</span><span><a href="tel:+443330038450">0333 003 8450</a></span></li>
+          <li><span class="lbl">Website</span><span><a href="https://www.bewiser.co.uk/contact-us">bewiser.co.uk/contact-us</a></span></li>
+          <li><span class="lbl">Email</span><span><a href="mailto:Customer.Care@bewiser.co.uk">Customer.Care@bewiser.co.uk</a></span></li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-top">
+          <span class="date">2 February 2027</span>
+          <h3>Car MOT</h3>
+          <p class="provider">MOT test station</p>
+        </div>
+        <ul class="facts">
+          <li><span class="lbl">Current</span><span class="val">One-off at a garage — no set price recorded</span></li>
+          <li><span class="lbl">Auto-renews</span><span class="val"><span class="badge off">No</span></span></li>
+          <li><span class="lbl">Note</span><span class="val">MOT is valid until 2 February 2027. Book a test in good time; you can have it done up to a month minus a day before and keep the same renewal date.</span></li>
+        </ul>
+        <ul class="contacts">
+          <li><span class="lbl">Phone</span><span>Book with a local test station</span></li>
+          <li><span class="lbl">Website</span><span><a href="https://www.gov.uk/check-mot-history">Check MOT history</a> · <a href="https://www.gov.uk/get-stop-view-mot-reminder">MOT reminders</a> · <a href="https://www.gov.uk/getting-an-mot">Getting an MOT</a></span></li>
+          <li><span class="lbl">Email</span><span>No public email (<a href="https://www.gov.uk/get-stop-view-mot-reminder">use the MOT reminder service</a>)</span></li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-top">
+          <span class="date">5 February 2027</span>
+          <h3>Van MOT</h3>
+          <p class="provider">MOT test station</p>
+        </div>
+        <ul class="facts">
+          <li><span class="lbl">Current</span><span class="val">One-off at a garage — no set price recorded</span></li>
+          <li><span class="lbl">Auto-renews</span><span class="val"><span class="badge off">No</span></span></li>
+          <li><span class="lbl">Note</span><span class="val">MOT is valid until 5 February 2027. Book a test in good time; you can have it done up to a month minus a day before and keep the same renewal date.</span></li>
+        </ul>
+        <ul class="contacts">
+          <li><span class="lbl">Phone</span><span>Book with a local test station</span></li>
+          <li><span class="lbl">Website</span><span><a href="https://www.gov.uk/check-mot-history">Check MOT history</a> · <a href="https://www.gov.uk/get-stop-view-mot-reminder">MOT reminders</a> · <a href="https://www.gov.uk/getting-an-mot">Getting an MOT</a></span></li>
+          <li><span class="lbl">Email</span><span>No public email (<a href="https://www.gov.uk/get-stop-view-mot-reminder">use the MOT reminder service</a>)</span></li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-top">
+          <span class="date">19 April 2027</span>
+          <h3>Van insurance</h3>
+          <p class="provider">Autonet</p>
+        </div>
+        <ul class="facts">
+          <li><span class="lbl">Current</span><span class="val">£23.55 a month · £282.65 this year including fees and interest</span></li>
+          <li><span class="lbl">Auto-renews</span><span class="val"><span class="badge">Yes</span></span></li>
+          <li><span class="lbl">Note</span><span class="val">Current policy runs to 19 April 2027. Auto-renews unless cancelled.</span></li>
+        </ul>
+        <ul class="contacts">
+          <li><span class="lbl">Phone</span><span><a href="tel:+443330053233">0333 005 3233</a> (van customer service)</span></li>
+          <li><span class="lbl">Website</span><span><a href="https://help.autonetinsurance.co.uk/hc/en-gb/articles/39207679527825--Speak-to-our-van-customer-service-team">Autonet van customer service</a></span></li>
+          <li><span class="lbl">Email</span><span>No public email (<a href="https://www.autonetinsurance.co.uk/contact-us/complaints-procedure">use live chat or the contact pages</a>)</span></li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-top">
+          <span class="date">4 May 2027</span>
+          <h3>Surfshark One</h3>
+          <p class="provider">Surfshark</p>
+        </div>
+        <ul class="facts">
+          <li><span class="lbl">Current</span><span class="val">£63.50 paid upfront on 28 December 2024</span></li>
+          <li><span class="lbl">New price</span><span class="val">Would have been £75.49 if auto-renew had stayed on</span></li>
+          <li><span class="lbl">Auto-renews</span><span class="val"><span class="badge off">No</span></span></li>
+          <li><span class="lbl">Note</span><span class="val">Auto-renew was turned off on 28 November 2026. Full access continues until 4 May 2027, then the subscription ends. Nothing more will be charged unless auto-renew is switched back on.</span></li>
+        </ul>
+        <ul class="contacts">
+          <li><span class="lbl">Phone</span><span>No public phone (live chat or email only)</span></li>
+          <li><span class="lbl">Website</span><span><a href="https://my.surfshark.com">my.surfshark.com</a> · <a href="https://support.surfshark.com/hc/en-us/articles/360003069114-How-to-contact-Surfshark-s-customer-support">Contact support</a></span></li>
+          <li><span class="lbl">Email</span><span><a href="mailto:support@surfshark.com">support@surfshark.com</a></span></li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-top">
+          <span class="date">August 2027 (exact day TBC)</span>
+          <h3>Car tax</h3>
+          <p class="provider">DVLA</p>
+        </div>
+        <ul class="facts">
+          <li><span class="lbl">Current</span><span class="val">£17.50 a month · £210 a year</span></li>
+          <li><span class="lbl">Auto-renews</span><span class="val"><span class="badge">Yes</span></span></li>
+          <li><span class="lbl">Note</span><span class="val">Renews in August. The exact expiry day has not been confirmed, so it is shown at the start of the month.</span></li>
+        </ul>
+        <ul class="contacts">
+          <li><span class="lbl">Phone</span><span><a href="tel:+443001234321">0300 123 4321</a> (vehicle tax, 24 hours)</span></li>
+          <li><span class="lbl">Website</span><span><a href="https://www.gov.uk/vehicle-tax">Tax your vehicle</a> · <a href="https://www.gov.uk/contact-the-dvla">Contact DVLA</a></span></li>
+          <li><span class="lbl">Email</span><span>No public email (<a href="https://www.gov.uk/contact-the-dvla">use the DVLA contact form</a>)</span></li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-top">
+          <span class="date">5 August 2027</span>
+          <h3>TV and broadband</h3>
+          <p class="provider">Virgin Media</p>
+        </div>
+        <ul class="facts">
+          <li><span class="lbl">Current</span><span class="val">£100.49 a month</span></li>
+          <li><span class="lbl">New price</span><span class="val"><span class="warn-note">£205 a month from 6 August 2027 if not sorted first</span></span></li>
+          <li><span class="lbl">Auto-renews</span><span class="val"><span class="badge off">No</span> (rolls onto full price, no new term)</span></li>
+          <li><span class="lbl">Note</span><span class="val">24-month contract ends 5 August 2027. If it is not sorted before then, the price jumps to £205 a month from 6 August 2027, then rises by £3.50 a month each April.</span></li>
+        </ul>
+        <ul class="contacts">
+          <li><span class="lbl">Phone</span><span><a href="tel:+443454541111">0345 454 1111</a> (or 150 from a Virgin Media landline)</span></li>
+          <li><span class="lbl">Website</span><span><a href="https://www.virginmedia.com/help/your-move-to-o2/who-do-i-contact-for-support">Virgin Media contact</a></span></li>
+          <li><span class="lbl">Email</span><span>No public email (<a href="https://www.virginmedia.com/help/your-move-to-o2/who-do-i-contact-for-support">use the contact page</a>)</span></li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-top">
+          <span class="date">October 2027 (exact day TBC)</span>
+          <h3>Van tax</h3>
+          <p class="provider">DVLA</p>
+        </div>
+        <ul class="facts">
+          <li><span class="lbl">Current</span><span class="val">£31.50 a month from October 2026 (was £30.18)</span></li>
+          <li><span class="lbl">Auto-renews</span><span class="val"><span class="badge">Yes</span></span></li>
+          <li><span class="lbl">Note</span><span class="val">Renews in October. The exact expiry day has not been confirmed, so it is shown at the start of the month.</span></li>
+        </ul>
+        <ul class="contacts">
+          <li><span class="lbl">Phone</span><span><a href="tel:+443001234321">0300 123 4321</a> (vehicle tax, 24 hours)</span></li>
+          <li><span class="lbl">Website</span><span><a href="https://www.gov.uk/vehicle-tax">Tax your vehicle</a> · <a href="https://www.gov.uk/contact-the-dvla">Contact DVLA</a></span></li>
+          <li><span class="lbl">Email</span><span>No public email (<a href="https://www.gov.uk/contact-the-dvla">use the DVLA contact form</a>)</span></li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-top">
+          <span class="date">11 October 2027</span>
+          <h3>Aiko app</h3>
+          <p class="provider">Apple (App Store subscription)</p>
+        </div>
+        <ul class="facts">
+          <li><span class="lbl">Current</span><span class="val">£29.99 a year</span></li>
+          <li><span class="lbl">Auto-renews</span><span class="val"><span class="badge">Yes</span></span></li>
+          <li><span class="lbl">Note</span><span class="val">Ultra annual plan, managed through Apple subscriptions.</span></li>
+        </ul>
+        <ul class="contacts">
+          <li><span class="lbl">Phone</span><span><a href="tel:+448000480408">0800 048 0408</a> (Apple UK)</span></li>
+          <li><span class="lbl">Website</span><span><a href="https://apps.apple.com/account/subscriptions">Manage Apple subscriptions</a> · <a href="https://getsupport.apple.com">Apple Support</a></span></li>
+          <li><span class="lbl">Email</span><span>No public email (<a href="https://getsupport.apple.com">use Apple Support</a>)</span></li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-top">
+          <span class="date">21 November 2027</span>
+          <h3>Network Railcard</h3>
+          <p class="provider">Railcard.co.uk (National Rail)</p>
+        </div>
+        <ul class="facts">
+          <li><span class="lbl">Current</span><span class="val">£35.00 a year</span></li>
+          <li><span class="lbl">Auto-renews</span><span class="val"><span class="badge unknown">Unknown</span></span></li>
+          <li><span class="lbl">Note</span><span class="val">Digital Network Railcard, bought 21 November 2026. The confirmation did not say whether it auto-renews. The date is one year from purchase.</span></li>
+        </ul>
+        <ul class="contacts">
+          <li><span class="lbl">Phone</span><span><a href="tel:+443453000250">0345 3000 250</a></span></li>
+          <li><span class="lbl">Website</span><span><a href="https://www.railcard.co.uk/help/contact/">railcard.co.uk/help/contact</a></span></li>
+          <li><span class="lbl">Email</span><span>No public email (<a href="https://www.railcard.co.uk/help/contact/">use the contact form</a>)</span></li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-top">
+          <span class="date">25 April 2029</span>
+          <h3>iPhone finance</h3>
+          <p class="provider">Creation</p>
+        </div>
+        <ul class="facts">
+          <li><span class="lbl">Current</span><span class="val">£28.13 a month</span></li>
+          <li><span class="lbl">Auto-renews</span><span class="val"><span class="badge">Yes</span> (until the term ends)</span></li>
+          <li><span class="lbl">Note</span><span class="val">0% finance over 30 months from 25 October 2026. End date calculated as 25 April 2029 — worth confirming on the agreement. This is a finance agreement, not an insurance renewal.</span></li>
+        </ul>
+        <ul class="contacts">
+          <li><span class="lbl">Phone</span><span><a href="tel:+443714028905">0371 402 8905</a> (finance agreement customers)</span></li>
+          <li><span class="lbl">Website</span><span><a href="https://www.creation.co.uk/contact-us/">creation.co.uk/contact-us</a> · <a href="https://account.creation.co.uk/">Online account</a></span></li>
+          <li><span class="lbl">Email</span><span>No public email (<a href="https://account.creation.co.uk/">use the online account</a>)</span></li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="panel" id="monthly">
+      <div class="panel-head">
+        <h2>Monthly subscriptions</h2>
+        <span class="count">10</span>
+      </div>
+      <p class="note">Next payment dates, soonest first. Dates that had already passed by 30 November 2026 have been rolled forward to the next month.</p>
+
+      <article class="item">
+        <div class="item-top">
+          <span class="date">4 December 2026</span>
+          <h3>AppleCare (iPad mini)</h3>
+          <p class="provider">Apple</p>
+        </div>
+        <ul class="facts">
+          <li><span class="lbl">Current</span><span class="val">£3.49 a month</span></li>
+          <li><span class="lbl">Auto-renews</span><span class="val"><span class="badge">Yes</span></span></li>
+          <li><span class="lbl">Note</span><span class="val">Charged on the 4th of each month.</span></li>
+        </ul>
+        <ul class="contacts">
+          <li><span class="lbl">Phone</span><span><a href="tel:+448000480408">0800 048 0408</a></span></li>
+          <li><span class="lbl">Website</span><span><a href="https://apps.apple.com/account/subscriptions">Manage Apple subscriptions</a> · <a href="https://www.apple.com/uk/contact/">Apple UK contact</a></span></li>
+          <li><span class="lbl">Email</span><span>No public email (<a href="https://getsupport.apple.com">use Apple Support</a>)</span></li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-top">
+          <span class="date">5 December 2026</span>
+          <h3>Benefit overpayment repayment</h3>
+          <p class="provider">DWP Debt Management</p>
+        </div>
+        <ul class="facts">
+          <li><span class="lbl">Current</span><span class="val">£19.98 a month</span></li>
+          <li><span class="lbl">Auto-renews</span><span class="val"><span class="badge">Yes</span> (until paid off)</span></li>
+          <li><span class="lbl">Note</span><span class="val">Monthly Direct Debit towards an old benefit overpayment. End date not known.</span></li>
+        </ul>
+        <ul class="contacts">
+          <li><span class="lbl">Phone</span><span><a href="tel:+448009160647">0800 916 0647</a></span></li>
+          <li><span class="lbl">Website</span><span><a href="https://www.gov.uk/repay-manage-benefit-owed">Repay and manage benefit money you owe</a></span></li>
+          <li><span class="lbl">Email</span><span>No public email (<a href="https://www.gov.uk/repay-manage-benefit-owed">use the GOV.UK service or phone</a>)</span></li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-top">
+          <span class="date">7 December 2026</span>
+          <h3>AppleCare One</h3>
+          <p class="provider">Apple</p>
+        </div>
+        <ul class="facts">
+          <li><span class="lbl">Current</span><span class="val">£21.98 a month</span></li>
+          <li><span class="lbl">Auto-renews</span><span class="val"><span class="badge">Yes</span></span></li>
+          <li><span class="lbl">Note</span><span class="val">£16.99 plus a £4.99 add-on, charged on the 7th of each month.</span></li>
+        </ul>
+        <ul class="contacts">
+          <li><span class="lbl">Phone</span><span><a href="tel:+448000480408">0800 048 0408</a></span></li>
+          <li><span class="lbl">Website</span><span><a href="https://apps.apple.com/account/subscriptions">Manage Apple subscriptions</a> · <a href="https://www.apple.com/uk/contact/">Apple UK contact</a></span></li>
+          <li><span class="lbl">Email</span><span>No public email (<a href="https://getsupport.apple.com">use Apple Support</a>)</span></li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-top">
+          <span class="date">14 December 2026</span>
+          <h3>Netflix</h3>
+          <p class="provider">Netflix</p>
+        </div>
+        <ul class="facts">
+          <li><span class="lbl">Current</span><span class="val">About £8.50 a month</span></li>
+          <li><span class="lbl">Auto-renews</span><span class="val"><span class="badge">Yes</span></span></li>
+          <li><span class="lbl">Note</span><span class="val">Price from bank statements; no Netflix email has confirmed the exact plan price. Usually charged around the 14th.</span></li>
+        </ul>
+        <ul class="contacts">
+          <li><span class="lbl">Phone</span><span>No public phone — call or chat from the Netflix app</span></li>
+          <li><span class="lbl">Website</span><span><a href="https://help.netflix.com/en/node/33335">Contact Netflix from the app</a> · <a href="https://www.netflix.com/">netflix.com</a></span></li>
+          <li><span class="lbl">Email</span><span>No public email (<a href="https://help.netflix.com/en/node/33335">use Call or Chat in the app</a>)</span></li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-top">
+          <span class="date">19 December 2026</span>
+          <h3>Mobile phone</h3>
+          <p class="provider">O2</p>
+        </div>
+        <ul class="facts">
+          <li><span class="lbl">Current</span><span class="val">November bill £34.21 (earlier bills were £31.60)</span></li>
+          <li><span class="lbl">Auto-renews</span><span class="val"><span class="badge">Yes</span></span></li>
+          <li><span class="lbl">Note</span><span class="val">The November figure may include extras, not a confirmed plan rise. Charged on the 19th. Contract end date is not known. Next payment rolled forward from 19 November.</span></li>
+        </ul>
+        <ul class="contacts">
+          <li><span class="lbl">Phone</span><span><a href="tel:+443448090202">0344 809 0202</a> (or 202 from an O2 mobile)</span></li>
+          <li><span class="lbl">Website</span><span><a href="https://www.o2.co.uk/contactus">o2.co.uk/contactus</a></span></li>
+          <li><span class="lbl">Email</span><span>No public email (<a href="https://www.o2.co.uk/contactus">use phone, chat or My O2</a>)</span></li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-top">
+          <span class="date">20 December 2026</span>
+          <h3>AppleCare (iPhone)</h3>
+          <p class="provider">Apple</p>
+        </div>
+        <ul class="facts">
+          <li><span class="lbl">Current</span><span class="val">£9.49 a month</span></li>
+          <li><span class="lbl">Auto-renews</span><span class="val"><span class="badge">Yes</span></span></li>
+          <li><span class="lbl">Note</span><span class="val">Charged on the 20th. Next payment rolled forward from 20 November.</span></li>
+        </ul>
+        <ul class="contacts">
+          <li><span class="lbl">Phone</span><span><a href="tel:+448000480408">0800 048 0408</a></span></li>
+          <li><span class="lbl">Website</span><span><a href="https://apps.apple.com/account/subscriptions">Manage Apple subscriptions</a> · <a href="https://www.apple.com/uk/contact/">Apple UK contact</a></span></li>
+          <li><span class="lbl">Email</span><span>No public email (<a href="https://getsupport.apple.com">use Apple Support</a>)</span></li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-top">
+          <span class="date">20 December 2026</span>
+          <h3>Ring subscription</h3>
+          <p class="provider">Ring</p>
+        </div>
+        <ul class="facts">
+          <li><span class="lbl">Current</span><span class="val">£7.99 a month</span></li>
+          <li><span class="lbl">Auto-renews</span><span class="val"><span class="badge">Yes</span></span></li>
+          <li><span class="lbl">Note</span><span class="val">Charged on the 20th. Next payment rolled forward from 20 November.</span></li>
+        </ul>
+        <ul class="contacts">
+          <li><span class="lbl">Phone</span><span><a href="tel:+448081965767">0808 196 5767</a></span></li>
+          <li><span class="lbl">Website</span><span><a href="https://ring.com/gb/en/support/contact-us">Ring contact us</a></span></li>
+          <li><span class="lbl">Email</span><span>No public email (<a href="https://ring.com/gb/en/support/contact-us">use chat or the contact page</a>)</span></li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-top">
+          <span class="date">22 December 2026</span>
+          <h3>TV Licence</h3>
+          <p class="provider">TV Licensing</p>
+        </div>
+        <ul class="facts">
+          <li><span class="lbl">Current</span><span class="val">£14.95 a month</span></li>
+          <li><span class="lbl">Auto-renews</span><span class="val"><span class="badge">Yes</span></span></li>
+          <li><span class="lbl">Note</span><span class="val">Monthly Direct Debit, charged on the 22nd. Next payment rolled forward from 22 November.</span></li>
+        </ul>
+        <ul class="contacts">
+          <li><span class="lbl">Phone</span><span><a href="tel:+443007900368">0300 790 0368</a> (Direct Debit or pay-in-full)</span></li>
+          <li><span class="lbl">Website</span><span><a href="https://www.tvlicensing.co.uk/faqs/FAQ11">How to contact TV Licensing</a> · <a href="https://www.tvlicensing.co.uk/">tvlicensing.co.uk</a></span></li>
+          <li><span class="lbl">Email</span><span>No public email (<a href="https://www.tvlicensing.co.uk/faqs/FAQ11">use the contact page</a>)</span></li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-top">
+          <span class="date">25 December 2026</span>
+          <h3>Apple One Premier</h3>
+          <p class="provider">Apple</p>
+        </div>
+        <ul class="facts">
+          <li><span class="lbl">Current</span><span class="val">£36.95 a month</span></li>
+          <li><span class="lbl">Auto-renews</span><span class="val"><span class="badge">Yes</span></span></li>
+          <li><span class="lbl">Note</span><span class="val">Charged on the 25th. £36.95 was taken on 25 November 2026, with no price change.</span></li>
+        </ul>
+        <ul class="contacts">
+          <li><span class="lbl">Phone</span><span><a href="tel:+448000480408">0800 048 0408</a></span></li>
+          <li><span class="lbl">Website</span><span><a href="https://apps.apple.com/account/subscriptions">Manage Apple subscriptions</a> · <a href="https://www.apple.com/uk/contact/">Apple UK contact</a></span></li>
+          <li><span class="lbl">Email</span><span>No public email (<a href="https://getsupport.apple.com">use Apple Support</a>)</span></li>
+        </ul>
+      </article>
+
+      <article class="item">
+        <div class="item-top">
+          <span class="date">28 December 2026</span>
+          <h3>X Premium</h3>
+          <p class="provider">X</p>
+        </div>
+        <ul class="facts">
+          <li><span class="lbl">Current</span><span class="val">£26.00 a month</span></li>
+          <li><span class="lbl">Auto-renews</span><span class="val"><span class="badge">Yes</span></span></li>
+          <li><span class="lbl">Note</span><span class="val">Renewed 28 November 2026. Auto-renews on 28 December 2026 at £26.00 unless cancelled by 27 December. Paid with Apple Pay. Manage at x.com/settings/subscription.</span></li>
+        </ul>
+        <ul class="contacts">
+          <li><span class="lbl">Phone</span><span>No public phone</span></li>
+          <li><span class="lbl">Website</span><span><a href="https://x.com/settings/subscription">X subscription settings</a> · <a href="https://help.x.com/forms">X help forms</a></span></li>
+          <li><span class="lbl">Email</span><span>No public email (<a href="https://help.x.com/forms">use the online help form</a>)</span></li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="panel" id="cancelled">
+      <div class="panel-head">
+        <h2>Cancelled or ended</h2>
+        <span class="count">1</span>
+      </div>
+      <p class="note">Kept here for reference. These will not renew.</p>
+
+      <article class="item">
+        <div class="item-top">
+          <span class="date">Cancelled from 27 November 2026</span>
+          <h3>Tradesman insurance</h3>
+          <p class="provider">Everywhen (formerly Towergate)</p>
+        </div>
+        <ul class="facts">
+          <li><span class="lbl">Last price</span><span class="val">£146.20 for the year just ended</span></li>
+          <li><span class="lbl">Auto-renews</span><span class="val"><span class="badge off">No</span></span></li>
+          <li><span class="lbl">Note</span><span class="val">Cancellation confirmed 20 November 2026, effective 27 November 2026. It will not renew.</span></li>
+        </ul>
+        <ul class="contacts">
+          <li><span class="lbl">Phone</span><span>No general number listed on the contact page</span></li>
+          <li><span class="lbl">Website</span><span><a href="https://www.everywhen.co.uk/contact-us">everywhen.co.uk/contact-us</a></span></li>
+          <li><span class="lbl">Email</span><span>No public email (<a href="https://www.everywhen.co.uk/contact-us">use the contact page</a>)</span></li>
+        </ul>
+      </article>
+    </section>
+
+    <footer>
+      <p>Last updated 30 November 2026</p>
+      <div class="share-bar">
+        <div class="share-actions">
+          <button type="button" class="share-btn" data-share>Share this page</button>
+          <a class="open-browser" href="https://kk544nmsbt-sudo.github.io/renewals/" target="_blank" rel="noopener">Open in browser</a>
+        </div>
+        <p class="share-url">https://kk544nmsbt-sudo.github.io/renewals/</p>
+        <p class="share-status" data-share-status aria-live="polite"></p>
+      </div>
+      <p class="small-print">Company phone numbers, websites and emails were checked on each firm’s official site on 30 November 2026. Where a company does not publish an email address, the contact page or online form is linked instead. Prices come from the latest documents, emails or statements. This page does not include personal, account, policy or payment details.</p>
+    </footer>
+  </div>
+
+  <script>
+  var SITE_VERSION = "2026-11-30-1";
+  var PAGE_URL = "https://kk544nmsbt-sudo.github.io/renewals/";
+  (function () {
+    function checkSiteVersion() {
+      if (window.__vb) return;
+      window.__vb = true;
+      fetch("version.json?t=" + Date.now(), { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+        .then(function (d) {
+          var v = d && d.version ? String(d.version) : "";
+          if (!v || v === SITE_VERSION) return;
+          var key = "site-reload-" + v;
+          try { if (sessionStorage.getItem(key)) return; } catch (e) {}
+          var p = new URLSearchParams(location.search);
+          if (p.get("v") === v) return;
+          try { sessionStorage.setItem(key, "1"); } catch (e) {}
+          p.set("v", v);
+          location.replace(location.pathname + "?" + p.toString() + location.hash);
+        })
+        .catch(function () {})
+        .then(function () { window.__vb = false; });
+    }
+    checkSiteVersion();
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") checkSiteVersion();
+    });
+    window.addEventListener("pageshow", checkSiteVersion);
+
+    function showCopied(el) {
+      if (!el) return;
+      el.textContent = "Link copied";
+      setTimeout(function () { el.textContent = ""; }, 2000);
+    }
+    function copyPageUrl(status) {
+      var ok = function () { showCopied(status); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(PAGE_URL).then(ok).catch(function () {
+          try {
+            var t = document.createElement("textarea");
+            t.value = PAGE_URL;
+            t.setAttribute("readonly", "");
+            t.style.position = "fixed";
+            t.style.left = "-9999px";
+            document.body.appendChild(t);
+            t.select();
+            document.execCommand("copy");
+            document.body.removeChild(t);
+            ok();
+          } catch (e) {}
+        });
+      } else {
+        try {
+          var t = document.createElement("textarea");
+          t.value = PAGE_URL;
+          t.setAttribute("readonly", "");
+          t.style.position = "fixed";
+          t.style.left = "-9999px";
+          document.body.appendChild(t);
+          t.select();
+          document.execCommand("copy");
+          document.body.removeChild(t);
+          ok();
+        } catch (e) {}
+      }
+    }
+    document.querySelectorAll("[data-share]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var bar = btn.closest(".share-bar");
+        var status = bar && bar.querySelector("[data-share-status]");
+        if (navigator.share) {
+          navigator.share({ title: document.title, url: PAGE_URL }).catch(function (err) {
+            if (err && err.name === "AbortError") return;
+            copyPageUrl(status);
+          });
+        } else {
+          copyPageUrl(status);
+        }
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
